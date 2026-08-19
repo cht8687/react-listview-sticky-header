@@ -1,6 +1,8 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 
+const getRenderableText = (value) => (typeof value === 'string' || typeof value === 'number' ? value : null)
+
 export default class ListItem extends Component {
   static propTypes = {
     items: PropTypes.array.isRequired,
@@ -13,8 +15,9 @@ export default class ListItem extends Component {
       <span>
         {
           [...items].map((item, index) => {
+            const title = item ? getRenderableText(item.title) : null
             return (
-              <span key={index} style={styles}>{item.title}<br /></span>
+              <span key={index} style={styles}>{title}<br /></span>
             )
           })
         }
